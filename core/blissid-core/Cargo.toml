@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "blissid-core"
+description = "Host-agnostic Blissid recommendation engine: normalization, metrics, ranking, MMR, mood clustering and portable exports."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Audio decoding and bliss feature extraction. Off by default so pure-math
+# consumers do not pull in symphonia/rubato/bliss-audio.
+analysis = [
+    "dep:bliss-audio",
+    "dep:rubato",
+    "dep:symphonia",
+    "dep:ogg",
+    "dep:libc",
+]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+indexmap = { version = "2", features = ["serde"] }
+bliss-audio = { version = "0.13", default-features = false, features = ["analysis"], optional = true }
+rubato = { version = "3.0", features = ["fft_resampler"], optional = true }
+symphonia = { version = "0.5", default-features = false, features = [
+    "aac", "alac", "flac", "isomp4", "mp1", "mp2", "mp3", "mpa", "ogg",
+    "pcm", "vorbis", "wav",
+], optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+ogg = { version = "0.9", optional = true }
+libc = { version = "0.2", optional = true }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+indexmap = { version = "2", features = ["serde"] }

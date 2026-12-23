@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Notices for blissid-core
+
+blissid-core is a host-agnostic Rust port of recommendation code from the
+Blissid/Phocid Android music player. It is distributed under the
+GNU General Public License v3.0 or later.
+
+Upstream projects and their licenses:
+
+- Phocid / Blissid, the Android music player this code was extracted from.
+  GPL-3.0. <https://github.com/TJYSunset/Phocid>
+- bliss-rs (bliss-audio), used for feature extraction by the optional
+  `analysis` feature. GPL-3.0. <https://github.com/Polochon-street/bliss-rs>
+- Muzza, the Material 3 YouTube Music client that consumes the Kotlin
+  bindings. GPL-3.0. <https://github.com/Maloy-Android/Muzza>
+- Symphonia, pure-Rust audio demuxing/decoding. MPL-2.0.
+  <https://github.com/pdeljanov/Symphonia>
+- rubato, sample-rate conversion. MIT. <https://github.com/HEnquist/rubato>
+- libopus / opus, Opus audio codec. BSD-3-Clause.
+  <https://opus-codec.org/>
+- flutter_rust_bridge, used by the companion app bindings. MIT.
+  <https://github.com/fzyzcjy/flutter_rust_bridge>
+- kotlinx.serialization, used by the Kotlin binding models. Apache-2.0.
+  <https://github.com/Kotlin/kotlinx.serialization>
+- Kotlin standard library (`XorWowRandom` behaviour). Apache-2.0.
+  <https://kotlinlang.org/>
+
+The licence texts of the dependencies are provided by their respective
+projects and by the consuming application's third-party licence screen.

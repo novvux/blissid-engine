@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "blissid_engine_dart"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "flutter_rust_bridge surface for blissid-core."
+
+[lib]
+name = "blissid_engine_dart"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+blissid-core = { path = "../../../core/blissid-core" }
+indexmap = { version = "2", features = ["serde"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "allow", priority = 1 }
